@@ -122,4 +122,4 @@ all_ready.then |results|
 end.execute.wait
 ```
 
-Without the block `any` and `all` just make sure that the child Promises are fullfilled. They don't evaluate the results. By passin in the block you can evaluate the values too.
+Without the block `any` and `all` just make sure that the child Promises are fullfilled. They don't evaluate the results. By passing in the block you can evaluate the values too (e.g. `status==:ready`).
