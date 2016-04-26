@@ -80,3 +80,46 @@ end
 git_push.execute.wait
 ```
 In addition to `:trigger` events, Connectors can also emit logging events. There are four types of logging events, `:info`, `:warn`, `:success`, and `:error`. Each of those events will be emitted passing in the string message to the block. Additionally there is the more generic `:log` trigger which passes in the type and string. 
+
+## Aggregating results
+Sometimes you may want to execute a number of tasks at the same time, like provisioning 5 new EC2 instances, and then continue if either one, all, or n of m are completed. In these cases you can use the `any` or `all` aggregator methods.
+
+```ruby
+s1 = run 'aws::ec2::create', ...
+s2 = run 'aws::ec2::create', ...
+s3 = run 'aws::ec2::create', ...
+
+all_ready = all(s1, s2, s3).then |results|
+  success "ALL the servers were provisioned"
+end.execute.wait
+
+at_least_one_ready = any(s1, s2, s3).then |results|
+  success "At least one server is provisioned"
+end.execute.wait
+
+two_ready = any?(2, s1, s2, s3).then |results|
+  success "At least two servers were provisioned"
+end
+```
+
+In the above three cases we have different ways of aggregating. With `all` you can wait for all the promises to be fullfilled, with `any` you can wait for just one to complete, and with `any` with a Integer variable you can make sure that at least `n` were fullfilled.
+
+The `all` and `any` methods also return Promises which is why we use `then` to wait for them to be complete. You can also use `rescue` to catch cases where the condition isn't met.
+
+Additionally, you can also provide a block to evaluate the results.
+
+```ruby
+s1 = run 'aws::ec2::create', ...
+s2 = run 'aws::ec2::create', ...
+s3 = run 'aws::ec2::create', ...
+
+all_ready = all s1, s2, s3 do |result|
+  result.status == :ready
+end
+
+all_ready.then |results|
+  success "ALL the servers were provisioned"
+end.execute.wait
+```
+
+Without the block `any` and `all` just make sure that the child Promises are fullfilled. They don't evaluate the results. By passin in the block you can evaluate the values too.
