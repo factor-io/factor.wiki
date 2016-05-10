@@ -10,6 +10,15 @@ All of these Connectors exist for the deprecated version of Factor.io. They will
 ## Chat
 - Slack
 - Hipchat
+- IRC
+
+## Email
+- SendGrid
+- Mailgun
+
+## Monitoring
+- New Relic
+- PagerDuty
 
 ## Project/Task Managers
 - Github (Issues)
