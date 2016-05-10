@@ -1,0 +1,34 @@
+All of these Connectors exist for the deprecated version of Factor.io. They will be updated over the next several weeks.
+
+## Basic
+- [Web](https://github.com/factor-io/connector-web): Create a web hook and listen for POST/GET, or perform HTTP operations. Uses [ngrok](https://ngrok.com/) to listen for web hooks even if the workflow is running on a local network.
+- [Timer](https://github.com/factor-io/connector-timer): Run tasks on a schedule, either by defining the time interval or with a crontab.
+
+## Source Control
+- Github
+
+## Chat
+- Slack
+- Hipchat
+
+## Project/Task Managers
+- Github (Issues)
+- Jira
+- Trello
+
+## Configuration Management / Remote execution
+- Ansible
+- Salt
+- Chef
+- Puppet
+- Fabric
+- SSH
+
+## Continuous Integration
+- Travis
+- TeamCity
+- Jenkins
+
+## Hosting
+- Heroku
+- Rackspace
