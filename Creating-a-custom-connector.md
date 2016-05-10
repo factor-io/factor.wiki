@@ -1,0 +1,3 @@
+Creating a custom connector is incredibly easy. All Connectors are merely classes that inherit from `Factor::Connector`, implement '#initialize` and `#run`, and get registered via `Factor::Connector.register`. The should be packaged as a gem and published on RubyGems for easy access.
+
+## Building a Connector... 
