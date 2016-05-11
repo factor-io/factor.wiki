@@ -31,7 +31,7 @@ All of these Connectors exist for the deprecated version of Factor.io. They will
 - Chef
 - Puppet
 - Fabric
-- SSH
+- [SSH](https://github.com/factor-io/connector-ssh): Execute remote commands via SSH, or upload files via SCP
 
 ## Continuous Integration
 - Travis
@@ -41,3 +41,7 @@ All of these Connectors exist for the deprecated version of Factor.io. They will
 ## Hosting
 - Heroku
 - Rackspace
+
+## Queues
+- Resque
+- Amazon SQS
