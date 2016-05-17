@@ -25,12 +25,15 @@ All of these Connectors exist for the deprecated version of Factor.io. They will
 - Jira
 - Trello
 
-## Configuration Management / Remote execution
-- Ansible
-- Salt
-- Chef
+## Configuration Management
+- Ansible (Standalone and Tower)
+- Salt (SaltSSH, SaltCloud, Salt-Call, Salt on Master)
+- Chef (Solo & Hosted)
 - Puppet
+
+# Remote management / Deployment
 - Fabric
+- Capistrano
 - [SSH](https://github.com/factor-io/connector-ssh): Execute remote commands via SSH, or upload files via SCP
 
 ## Continuous Integration
